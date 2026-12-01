@@ -15,7 +15,7 @@
  *   (55, 100) sur la façade. Debout : 90° autour de X, décalage Y = 3 (façade) ou 106 (dos).
  * - Côtés 120 × 100 (+ 4 languettes 20 × 3) : 90° autour de Y, décalage (5 ou 102 ; 0 ; 130).
  * - Plancher 94 × 100 (+ 4 languettes) : décalage (8 ; 0 ; 10).
- * - Toit fixe 100 × 130 : mortaises 20,2 × 3 pour les tenons des pignons, encoches ouvertes au bout
+ * - Toit fixe 91 × 130 : mortaises 20,2 × 3 pour les tenons des pignons, encoches ouvertes au bout
  *   du pan pour les tenons du faîte ; −45° autour de Y, décalage (−7 ; −12 ; 123).
  * - Toit qui s'ouvre 88 × 130 : mortaises 20,2 × 3, deux tenons de faîte 3 × 20 ; 45° autour de Y,
  *   décalage (55 ; −12 ; 185). Il se soulève perpendiculairement à sa pente : ses tenons du faîte
@@ -87,8 +87,8 @@ const DOS = DOS_FENTES + 2 * SLOT;
 const FACADE = DOS - Math.PI * 15 * 15 * 3;
 const COTE = 120 * 100 * 3 + 4 * SLOT;
 const PLANCHER = 94 * 100 * 3 + 4 * SLOT;
-/** Toit fixe : 2 mortaises 20,2 × 3 et 2 encoches du faîte de X = 87,6 au bout du pan (100). */
-const TOIT_FIXE = 100 * 130 * 3 - 2 * 20.2 * 3 * 3 - 2 * (100 - 87.6) * 20 * 3;
+/** Toit fixe : 2 mortaises 20,2 × 3 et 2 encoches du faîte de X = 87,6 au bout du pan (91). */
+const TOIT_FIXE = 91 * 130 * 3 - 2 * 20.2 * 3 * 3 - 2 * (91 - 87.6) * 20 * 3;
 const TOIT_MOBILE = 88 * 130 * 3 - 2 * 20.2 * 3 * 3 + 2 * SLOT;
 
 /** Exemplaires à découper au laser d'une pièce. */
@@ -284,7 +284,7 @@ export const BIRDHOUSE_TUTORIAL: TutorialStep[] = [
     id: 'roof-fixed',
     title: '19. Le pan de toit fixe',
     body: [
-      'Nouvelle pièce, nommée **Toit fixe**. **Forme** › **Boîte** : **100** × **130** × **3**.',
+      'Nouvelle pièce, nommée **Toit fixe**. **Forme** › **Boîte** : **91** × **130** × **3**.',
       'Mortaise pour un tenon de pignon : **Boîte** › **Creuser** **20,2** × **3** en X **37,8**, Y **12**, puis **Répétition** direction **Y**, **2** × **103**. Le 0,2 de plus laisse juste la place d’entrer.',
       'Encoche du faîte : **Boîte** › **Creuser** **15** × **20** en X **87,6**, Y **30**, puis **Répétition** direction **Y**, **2** × **50**. Elle sort par le bout du pan : c’est une encoche ouverte.',
     ],
