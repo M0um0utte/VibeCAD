@@ -14,7 +14,7 @@ grisés.
 | Niveau | Outils |
 | --- | --- |
 | **Débutant** | Esquisse : segment, rectangle, cercle, texte, cote, coïncidence, horizontal, vertical. Extrusion, poche, formes toutes faites (boîte, cylindre, boule), mesure. Impression 3D. Parcours « plaque percée ». |
-| **Intermédiaire** | En plus : l'anneau, arc (par le centre ou par 3 points), rectangle centré, polygone, oblong, couper, projeter, construction, autres contraintes ; révolution, congé, chanfrein, coque, répétition, symétrie ; vue en coupe, centre de gravité ; onglet Assemblage ; découpe laser et documents ; parcours assemblage et fabrication. |
+| **Intermédiaire** | En plus : l'anneau, arc (par le centre ou par 3 points), rectangle centré, polygone, oblong, couper, projeter, construction, autres contraintes ; révolution, congé, chanfrein, coque, répétition, symétrie ; vue en coupe, centre de gravité ; onglet Assemblage ; découpe laser et documents ; parcours assemblage, fabrication et cabane à oiseaux. |
 | **Expert** (par défaut) | En plus : lissage, balayage, « Garder » (intersection), découpe en deux, dépouille, extrusion jusqu'à une face, décalage de contour, ellipse et spline (esquisse), épaissir, import de fichiers STEP et STL (menu Fichier). |
 
 À la **première ouverture** sur un ordinateur, une fenêtre propose de choisir le niveau (Expert
@@ -73,6 +73,30 @@ Quand une étape ne peut plus se calculer (ici, la face qui portait une esquisse
 l'historique l'explique et propose de la réparer :
 
 ![Étape en erreur dans l'historique, avec son explication et les boutons pour la réparer](images/erreur-reference.png)
+
+## Le parcours « cabane à oiseaux » (découpe laser)
+
+Projet pour les enfants (niveau Intermédiaire) : une cabane en contreplaqué de 3 mm, sept pièces
+qui s'emboîtent par tenons et mortaises, et un pan de toit qui se soulève pour nettoyer le nid.
+La cabane se **monte au fur et à mesure** dans la vue 3D : chaque pièce se dessine à plat, comme
+sur la plaque de la machine, puis **Déplacer** la tourne et la pose à sa place. La découpe laser
+remet ensuite chaque pièce à plat d'elle-même. Tout se fait avec des outils simples : **Forme**
+(boîtes ajoutées ou creusées à des positions données), **Répétition**, **Chanfrein** et
+**Déplacer**.
+
+| Étapes | Pièce | Notions |
+| --- | --- | --- |
+| 1 à 9 | Dos : planche 110 × 184, coins coupés à 54 (pentes à 45°), 6 mortaises, un tenon de toit sur chaque pente | creuser, répéter en grille ; tourner la planche de 45° pour poser un tenon sur une pente, puis la remettre droite |
+| 10 à 14 | Façade (copie du dos), entrée Ø 30, mise debout, prénom gravé (facultatif) | copier une pièce, rotation de 90°, gravure |
+| 15 à 17 | Côtés gauche et droit, avec leurs languettes | ajouter, mettre en place, modifier un déplacement |
+| 18 | Plancher et ses languettes | |
+| 19 à 22 | Toit fixe (mortaises, encoches du faîte) et toit qui s'ouvre (tenons du faîte) | pans à 45°, ajustement à 0,1 mm |
+| 23 à 25 | Découpe laser, fichier SVG, enregistrement | |
+
+Une fois montée, aucune pièce n'en traverse une autre, et chaque pan de toit bute dès qu'on le
+décale de 0,2 mm (vérifié avec la recherche de collisions). Le prénom se grave une fois la façade
+debout : une gravure reste dans le repère de son esquisse et ne suit pas les déplacements faits
+après elle.
 
 ## Points d'attention connus
 
