@@ -1,4 +1,4 @@
-import { useEffect } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { allows } from '../app/levels';
 import { TUTORIALS, tutorialById } from '../tutorials';
 import { useAppState, useController } from './context';
@@ -9,6 +9,22 @@ import { CatFigure } from './Mascot';
 function RichText({ text }: { text: string }) {
   const parts = text.split(/\*\*(.+?)\*\*/g);
   return <>{parts.map((p, i) => (i % 2 === 1 ? <strong key={i}>{p}</strong> : p))}</>;
+}
+
+const visible = (el: HTMLElement | null): boolean => !!el && el.getClientRects().length > 0;
+
+/**
+ * Élément à mettre en évidence pour l'identifiant `target` : le bouton s'il est visible ; s'il est
+ * rangé dans le menu ▾ de son secteur, l'entrée du menu ouvert, sinon le bouton ▾ qui l'ouvre.
+ */
+function highlightable(target: string): HTMLElement | null {
+  const el = document.getElementById(target);
+  if (visible(el)) return el;
+  const menuId = target.replace(/^(tool|sk)-/, '$1-menu-');
+  const item = menuId !== target ? document.getElementById(menuId) : null;
+  if (visible(item)) return item;
+  const toggle = el?.closest('.sector')?.querySelector<HTMLElement>('.split-toggle') ?? null;
+  return visible(toggle) ? toggle : null;
 }
 
 /** Choix du parcours guidé. */
@@ -52,12 +68,45 @@ export function Tutorial() {
   const step = steps[stepIndex];
   const done = useAppState((s) => (step?.check ? step.check(s) : false));
   const showCat = useAppState((s) => !s.mascot.hidden);
+  // La fenêtre se déplace en glissant son titre, pour ne pas cacher ce qu'il faut cliquer.
+  const [shift, setShift] = useState({ x: 0, y: 0 });
+  const drag = useRef<{ x: number; y: number; from: { x: number; y: number } } | null>(null);
+  const onDragStart = (e: PointerEvent) => {
+    if ((e.target as HTMLElement).closest('button') || e.button !== 0) return;
+    drag.current = { x: e.clientX, y: e.clientY, from: shift };
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  };
+  const onDragMove = (e: PointerEvent) => {
+    const d = drag.current;
+    if (!d) return;
+    // La fenêtre reste dans l'écran (au moins son titre).
+    const x = Math.max(-window.innerWidth + 120, Math.min(window.innerWidth - 120, d.from.x + e.clientX - d.x));
+    const y = Math.max(-window.innerHeight + 120, Math.min(80, d.from.y + e.clientY - d.y));
+    setShift({ x, y });
+  };
+  const onDragEnd = () => {
+    drag.current = null;
+  };
 
   useEffect(() => {
-    if (!tutorial || !step?.target) return;
-    const el = document.getElementById(step.target);
-    el?.classList.add('tutorial-target');
-    return () => el?.classList.remove('tutorial-target');
+    const target = tutorial && step?.target;
+    if (!target) return;
+    // Le bouton peut apparaître plus tard (barre d'esquisse), être rangé dans le menu ▾ d'un
+    // secteur regroupé, ou perdre sa classe quand la barre se redessine : on le recherche
+    // régulièrement et on met en évidence ce que l'utilisateur peut cliquer.
+    let lit: HTMLElement | null = null;
+    const light = () => {
+      const el = highlightable(target);
+      if (el !== lit) lit?.classList.remove('tutorial-target');
+      el?.classList.add('tutorial-target');
+      lit = el;
+    };
+    light();
+    const timer = window.setInterval(light, 300);
+    return () => {
+      window.clearInterval(timer);
+      lit?.classList.remove('tutorial-target');
+    };
   }, [tutorial, step?.target, done]);
 
   if (!tutorial) return null;
@@ -65,11 +114,11 @@ export function Tutorial() {
   if (!step) return null;
   const last = stepIndex === steps.length - 1;
   return (
-    <section class="tutorial" aria-labelledby="tutorial-title" aria-live="polite">
+    <section class="tutorial" aria-labelledby="tutorial-title" aria-live="polite" style={shift.x || shift.y ? { transform: `translate(${shift.x}px, ${shift.y}px)` } : undefined}>
       <div class="tutorial-progress" aria-hidden="true">
         <span style={{ width: `${((stepIndex + (done ? 1 : 0)) / steps.length) * 100}%` }} />
       </div>
-      <div class="tutorial-header">
+      <div class="tutorial-header tutorial-drag" title="Glisser pour déplacer la fenêtre" onPointerDown={onDragStart} onPointerMove={onDragMove} onPointerUp={onDragEnd} onPointerCancel={onDragEnd}>
         <Icon name="graduation" />
         <span>
           {tutorialById(tutorial.id).title} · étape {stepIndex + 1} / {steps.length}

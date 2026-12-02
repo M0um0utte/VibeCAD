@@ -92,6 +92,7 @@ export const CAPABILITY_LEVEL: Partial<Record<Capability, Level>> = {
   'tutorial:assembly': 'intermediaire',
   'tutorial:fabrication': 'intermediaire',
   'tutorial:birdhouse': 'intermediaire',
+  'tutorial:cup': 'intermediaire',
   'view-section': 'intermediaire',
   'view-centroid': 'intermediaire',
   parameters: 'intermediaire',

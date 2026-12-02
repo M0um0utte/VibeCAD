@@ -13,8 +13,8 @@ grisés.
 
 | Niveau | Outils |
 | --- | --- |
-| **Débutant** | Esquisse : segment, rectangle, cercle, texte, cote, coïncidence, horizontal, vertical. Extrusion, poche, formes toutes faites (boîte, cylindre, boule), mesure. Impression 3D. Parcours « plaque percée » et « coupe à ton nom ». |
-| **Intermédiaire** | En plus : l'anneau, arc (par le centre ou par 3 points), rectangle centré, polygone, oblong, couper, projeter, construction, autres contraintes ; révolution, congé, chanfrein, coque, répétition, symétrie ; vue en coupe, centre de gravité ; onglet Assemblage ; découpe laser et documents ; parcours assemblage, fabrication et cabane à oiseaux. |
+| **Débutant** | Esquisse : segment, rectangle, cercle, texte, cote, coïncidence, horizontal, vertical. Extrusion, poche, formes toutes faites (boîte, cylindre, boule), mesure. Impression 3D. Parcours « plaque percée ». |
+| **Intermédiaire** | En plus : l'anneau, arc (par le centre ou par 3 points), rectangle centré, polygone, oblong, couper, projeter, construction, autres contraintes ; révolution, congé, chanfrein, coque, répétition, symétrie ; vue en coupe, centre de gravité ; onglet Assemblage ; découpe laser et documents ; parcours assemblage, fabrication, cabane à oiseaux et coupe à ton nom. |
 | **Expert** (par défaut) | En plus : lissage, balayage, « Garder » (intersection), découpe en deux, dépouille, extrusion jusqu'à une face, décalage de contour, ellipse et spline (esquisse), épaissir, import de fichiers STEP et STL (menu Fichier). |
 
 À la **première ouverture** sur un ordinateur, une fenêtre propose de choisir le niveau (Expert
@@ -100,20 +100,21 @@ après elle.
 
 ## Le parcours « coupe à ton nom » (impression 3D)
 
-Projet pour les enfants (niveau Débutant) : une petite coupe sur un pied, avec le prénom de
-l'enfant en relief sur l'avant du socle. Le volume se construit uniquement avec l'outil **Forme**
-(positions données en coordonnées), le prénom avec l'outil **Texte** et une **extrusion** de 1 mm.
+Projet pour les enfants (niveau Intermédiaire, car il utilise la révolution) : une petite coupe
+sur un pied, posée sur un socle qui porte le prénom de l'enfant, en relief ou creusé.
 
 | Étapes | Action | Notions |
 | --- | --- | --- |
-| 1 | Socle : boîte 60 × 36 × 15, coin en (−30 ; −18 ; 0) | centrer une forme sur l'origine |
-| 2 et 3 | Pied : cylindre Ø 16 × 25 en Z = 15 ; coupe : cône Ø 20 → Ø 50 × 30 en Z = 40 | empiler des formes |
-| 4 | Creux : cône creusé Ø 18 → Ø 46 × 28 en Z = 43 | creuser, fond et paroi |
-| 5 à 8 | Esquisse sur l'avant du socle, prénom (hauteur 7), extrusion de 1 mm | texte, relief |
-| 9 à 12 | Plateau d'impression, export 3MF, enregistrement | |
+| 1 à 4 | Socle : rectangle centré 60 × 40 sur le plan XY, extrusion de 15 mm | cotes au clavier |
+| 5 à 8 | Demi-silhouette de la coupe au segment sur le plan XZ, révolution de 360° autour de l'axe Z | profil, révolution |
+| 9 à 12 | Esquisse sur l'avant du socle, prénom (hauteur 7), extrusion ou poche de 1 mm | texte, relief ou gravure |
+| 13 à 16 | Plateau d'impression, export 3MF, enregistrement | |
 
-La coupe ne déborde du pied que de 2 mm : elle s'imprime sans support, socle sur le plateau
-(≈ 57 g de PLA si elle était pleine).
+La silhouette se dessine en cliquant, aidée par la grille : elle n'a pas besoin d'être exacte et
+chaque enfant peut inventer la sienne ; il faut seulement qu'elle soit fermée, qu'elle commence et
+finisse sur l'axe Z et que le pied touche le socle. Le profil proposé, (0 ; 15), (5 ; 15),
+(5 ; 35), (25 ; 55), (20 ; 55), (5 ; 40), (0 ; 40), donne une coupe évasée à 45° qui s'imprime
+sans support, socle sur le plateau.
 
 ## Points d'attention connus
 

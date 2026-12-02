@@ -2949,6 +2949,12 @@ kbd {
   overflow: hidden;
 }
 
+.tutorial-drag {
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
 .tutorial-header {
   display: flex;
   align-items: center;
