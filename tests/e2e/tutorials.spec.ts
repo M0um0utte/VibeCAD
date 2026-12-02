@@ -9,7 +9,7 @@ test('parcours guidés : choix du parcours, assemblage puis fabrication suivis p
 
   await menuItem(page, /Parcours guidés/);
   await expect(tour.getByRole('heading', { name: 'Parcours guidés' })).toBeVisible();
-  await expect(tour.locator('.tutorial-choice')).toHaveCount(3);
+  await expect(tour.locator('.tutorial-choice')).toHaveCount(5);
   await page.screenshot({ path: 'tests/output/e2e-parcours-choix.png' });
 
   // Assemblage : la pièce existe déjà (intro réussie), ouvrir l'onglet, insérer deux pièces.

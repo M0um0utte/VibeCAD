@@ -36,6 +36,8 @@ export type Capability =
   | 'parameters'
   | 'tutorial:assembly'
   | 'tutorial:fabrication'
+  | 'tutorial:birdhouse'
+  | 'tutorial:cup'
   | 'assembly:subassemblies'
   | 'versions';
 
@@ -89,6 +91,7 @@ export const CAPABILITY_LEVEL: Partial<Record<Capability, Level>> = {
   'fabrication:docs': 'intermediaire',
   'tutorial:assembly': 'intermediaire',
   'tutorial:fabrication': 'intermediaire',
+  'tutorial:birdhouse': 'intermediaire',
   'view-section': 'intermediaire',
   'view-centroid': 'intermediaire',
   parameters: 'intermediaire',

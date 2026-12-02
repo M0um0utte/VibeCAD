@@ -1,10 +1,12 @@
 /** Parcours guidés proposés dans le panneau « Parcours ». */
 import { ASSEMBLY_TUTORIAL } from './assembly-tutorial';
+import { BIRDHOUSE_TUTORIAL } from './birdhouse-tutorial';
+import { CUP_TUTORIAL } from './cup-tutorial';
 import { FABRICATION_TUTORIAL } from './fabrication-tutorial';
 import { PLATE_TUTORIAL } from './plate-tutorial';
 import type { TutorialStep } from './types';
 
-export type TutorialId = 'plate' | 'assembly' | 'fabrication';
+export type TutorialId = 'plate' | 'assembly' | 'fabrication' | 'birdhouse' | 'cup';
 
 export interface TutorialInfo {
   id: TutorialId;
@@ -17,6 +19,8 @@ export const TUTORIALS: TutorialInfo[] = [
   { id: 'plate', title: 'La plaque percée', description: 'Première pièce : esquisse, cotes, extrusion, perçage, modification.', steps: PLATE_TUTORIAL },
   { id: 'assembly', title: 'Assembler et faire bouger', description: 'Insérer des pièces, les relier par une liaison pivot, les faire tourner.', steps: ASSEMBLY_TUTORIAL },
   { id: 'fabrication', title: 'Préparer la fabrication', description: 'Impression 3D, découpe laser, mise en plan et gabarit.', steps: FABRICATION_TUTORIAL },
+  { id: 'birdhouse', title: 'La cabane à oiseaux', description: 'Projet de découpe laser : sept pièces de contreplaqué 3 mm qui s’emboîtent, et un toit qui s’ouvre.', steps: BIRDHOUSE_TUTORIAL },
+  { id: 'cup', title: 'La coupe à ton nom', description: 'Projet d’impression 3D : une petite coupe sur un pied, avec ton prénom en relief.', steps: CUP_TUTORIAL },
 ];
 
 export function tutorialById(id: TutorialId): TutorialInfo {
