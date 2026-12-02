@@ -37,6 +37,7 @@ export type Capability =
   | 'tutorial:assembly'
   | 'tutorial:fabrication'
   | 'tutorial:birdhouse'
+  | 'tutorial:cup'
   | 'assembly:subassemblies'
   | 'versions';
 

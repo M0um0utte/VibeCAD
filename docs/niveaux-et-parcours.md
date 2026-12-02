@@ -13,7 +13,7 @@ grisés.
 
 | Niveau | Outils |
 | --- | --- |
-| **Débutant** | Esquisse : segment, rectangle, cercle, texte, cote, coïncidence, horizontal, vertical. Extrusion, poche, formes toutes faites (boîte, cylindre, boule), mesure. Impression 3D. Parcours « plaque percée ». |
+| **Débutant** | Esquisse : segment, rectangle, cercle, texte, cote, coïncidence, horizontal, vertical. Extrusion, poche, formes toutes faites (boîte, cylindre, boule), mesure. Impression 3D. Parcours « plaque percée » et « coupe à ton nom ». |
 | **Intermédiaire** | En plus : l'anneau, arc (par le centre ou par 3 points), rectangle centré, polygone, oblong, couper, projeter, construction, autres contraintes ; révolution, congé, chanfrein, coque, répétition, symétrie ; vue en coupe, centre de gravité ; onglet Assemblage ; découpe laser et documents ; parcours assemblage, fabrication et cabane à oiseaux. |
 | **Expert** (par défaut) | En plus : lissage, balayage, « Garder » (intersection), découpe en deux, dépouille, extrusion jusqu'à une face, décalage de contour, ellipse et spline (esquisse), épaissir, import de fichiers STEP et STL (menu Fichier). |
 
@@ -97,6 +97,23 @@ Une fois montée, aucune pièce n'en traverse une autre, et chaque pan de toit b
 décale de 0,2 mm (vérifié avec la recherche de collisions). Le prénom se grave une fois la façade
 debout : une gravure reste dans le repère de son esquisse et ne suit pas les déplacements faits
 après elle.
+
+## Le parcours « coupe à ton nom » (impression 3D)
+
+Projet pour les enfants (niveau Débutant) : une petite coupe sur un pied, avec le prénom de
+l'enfant en relief sur l'avant du socle. Le volume se construit uniquement avec l'outil **Forme**
+(positions données en coordonnées), le prénom avec l'outil **Texte** et une **extrusion** de 1 mm.
+
+| Étapes | Action | Notions |
+| --- | --- | --- |
+| 1 | Socle : boîte 60 × 36 × 15, coin en (−30 ; −18 ; 0) | centrer une forme sur l'origine |
+| 2 et 3 | Pied : cylindre Ø 16 × 25 en Z = 15 ; coupe : cône Ø 20 → Ø 50 × 30 en Z = 40 | empiler des formes |
+| 4 | Creux : cône creusé Ø 18 → Ø 46 × 28 en Z = 43 | creuser, fond et paroi |
+| 5 à 8 | Esquisse sur l'avant du socle, prénom (hauteur 7), extrusion de 1 mm | texte, relief |
+| 9 à 12 | Plateau d'impression, export 3MF, enregistrement | |
+
+La coupe ne déborde du pied que de 2 mm : elle s'imprime sans support, socle sur le plateau
+(≈ 57 g de PLA si elle était pleine).
 
 ## Points d'attention connus
 
